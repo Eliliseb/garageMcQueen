@@ -1,0 +1,19 @@
+{# On récupère le nom de la route de la page affichée (pour allumer le bon lien) #}
+{% set currentRoute = app.request.attributes.get('_route') %}
+
+<header class="site-header">
+    <a class="site-logo" href="{{ path('homepage') }}">Garage McQueen</a>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+            <li>
+                <a class="nav-link {{ currentRoute == 'homepage' ? 'active' : '' }}"
+                   href="{{ path('homepage') }}">Accueil</a>
+            </li>
+            <li>
+                <a class="nav-link {{ currentRoute == 'voitures_index' ? 'active' : '' }}"
+                   href="{{ path('voitures_index') }}">Nos voitures</a>
+            </li>
+        </ul>
+    </nav>
+</header>

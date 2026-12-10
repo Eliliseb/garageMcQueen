@@ -1,3 +1,178 @@
-body {
-    background-color: skyblue;
+/* ==========================================================
+   1. VARIABLES : les couleurs et polices, définies une seule fois
+   ========================================================== */
+:root {
+    --noir: #0e0b0f;
+    --prune: #3b0f2f;
+    --rose: #e87fb8;
+    --rose-clair: #f4c4dc;
+    --blanc: #ffffff;
+
+    --font-titre: "Anton", Impact, sans-serif;
+    --font-texte: "Jost", Arial, sans-serif;
 }
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: var(--font-texte);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ==========================================================
+   3. NAV
+   ========================================================== */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 24px 16px;
+}
+
+.site-logo {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 56px;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover { color: var(--rose); }
+
+/* le lien de la page où on se trouve */
+.nav-link.active {
+    color: var(--rose);
+    border-color: var(--rose);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--rose-clair);
+    outline-offset: 3px;
+}
+
+/*home*/
+.home {
+    --taille-mot: clamp(96px, 24vw, 352px);
+
+    position: relative;
+    overflow: hidden;
+    padding: 32px 24px 80px;
+    text-align: center;
+    /* la lueur prune derrière la voiture */
+    background: radial-gradient(ellipse 60% 45% at 50% 40%, var(--prune), transparent 70%);
+}
+
+.home-titre {
+    font-family: var(--font-titre);
+    font-size: var(--taille-mot);
+    line-height: 0.95;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--rose-clair) 0%, var(--rose) 55%, #b64a8a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.home-image {
+    position: relative;
+    width: min(760px, 92%);
+    height: 375px;
+    margin: calc(var(--taille-mot) * -0.35) auto 0;
+}
+
+.home-image img { 
+    display: block; 
+    width: 100%; 
+    height: auto;
+ }
+
+/* Le carré de couleur temporaire (à supprimer plus tard) */
+.home-image-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--rose-clair), var(--rose));
+    color: var(--noir);
+    font-weight: 500;
+}
+
+.home-tagline {
+    max-width: 600px;
+    margin: 10px auto 0;
+    font-size: clamp(22px, 3.2vw, 34px);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.home-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 64px;
+    margin-top: 40px;
+}
+
+.home-stats li { display: flex; flex-direction: column; }
+
+.home-stats strong {
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.home-stats span {
+    font-size: 14px;
+    color: var(--rose-clair);
+}
+
+.home-btn-voiture {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 12px 28px;
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    background: var(--rose);
+    color: var(--noir);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover { background: transparent; color: var(--rose); }
+
+.btn-ghost { background: transparent; color: var(--blanc); border-color: var(--blanc); }
+.btn-ghost:hover { border-color: var(--rose); }

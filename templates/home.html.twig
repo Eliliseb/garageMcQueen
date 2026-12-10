@@ -1,1 +1,21 @@
-<h1>yey</h1>
+{% extends 'base.html.twig' %}
+
+{% block title %}- Accueil{% endblock %}
+
+{% block body %}
+<div class="home">
+
+    <div class="home-titre" aria-hidden="true">McQueen</div>
+
+    <div class="home-image">
+             <img src="{{ asset('images/voiture.png') }}" alt="Fiat500 rose">
+    </div>
+
+    <h1 class="home-tagline">Des occasions choisies avec exigence, pour celles qui aiment conduire.</h1>
+
+    <div class="home-btn-voiture">
+        <a class="btn" href="{{ path('voitures_index') }}">Voir nos voitures</a>
+    </div>
+
+</div>
+{% endblock %}
