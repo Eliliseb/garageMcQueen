@@ -1,0 +1,218 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\VoitureRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: VoitureRepository::class)]
+class Voiture
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $model = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?marques $marque = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $id_img = null;
+
+    #[ORM\Column]
+    private ?float $km = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
+    private ?string $prix = null;
+
+    #[ORM\Column]
+    private ?float $nbr_proprietaire = null;
+
+    #[ORM\Column]
+    private ?float $cylindre = null;
+
+    #[ORM\Column]
+    private ?float $puissance = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?carburant $carburant = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    private ?\DateTime $annee_circu = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $transmission = null;
+
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $description = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $option_txt = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getModel(): ?string
+    {
+        return $this->model;
+    }
+
+    public function setModel(string $model): static
+    {
+        $this->model = $model;
+
+        return $this;
+    }
+
+    public function getMarque(): ?marques
+    {
+        return $this->marque;
+    }
+
+    public function setMarque(?marques $marque): static
+    {
+        $this->marque = $marque;
+
+        return $this;
+    }
+
+    public function getIdImg(): ?string
+    {
+        return $this->id_img;
+    }
+
+    public function setIdImg(string $id_img): static
+    {
+        $this->id_img = $id_img;
+
+        return $this;
+    }
+
+    public function getKm(): ?float
+    {
+        return $this->km;
+    }
+
+    public function setKm(float $km): static
+    {
+        $this->km = $km;
+
+        return $this;
+    }
+
+    public function getPrix(): ?string
+    {
+        return $this->prix;
+    }
+
+    public function setPrix(string $prix): static
+    {
+        $this->prix = $prix;
+
+        return $this;
+    }
+
+    public function getNbrProprietaire(): ?float
+    {
+        return $this->nbr_proprietaire;
+    }
+
+    public function setNbrProprietaire(float $nbr_proprietaire): static
+    {
+        $this->nbr_proprietaire = $nbr_proprietaire;
+
+        return $this;
+    }
+
+    public function getCylindre(): ?float
+    {
+        return $this->cylindre;
+    }
+
+    public function setCylindre(float $cylindre): static
+    {
+        $this->cylindre = $cylindre;
+
+        return $this;
+    }
+
+    public function getPuissance(): ?float
+    {
+        return $this->puissance;
+    }
+
+    public function setPuissance(float $puissance): static
+    {
+        $this->puissance = $puissance;
+
+        return $this;
+    }
+
+    public function getCarburant(): ?carburant
+    {
+        return $this->carburant;
+    }
+
+    public function setCarburant(?carburant $carburant): static
+    {
+        $this->carburant = $carburant;
+
+        return $this;
+    }
+
+    public function getAnneeCircu(): ?\DateTime
+    {
+        return $this->annee_circu;
+    }
+
+    public function setAnneeCircu(\DateTime $annee_circu): static
+    {
+        $this->annee_circu = $annee_circu;
+
+        return $this;
+    }
+
+    public function getTransmission(): ?string
+    {
+        return $this->transmission;
+    }
+
+    public function setTransmission(string $transmission): static
+    {
+        $this->transmission = $transmission;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getOptionTxt(): ?string
+    {
+        return $this->option_txt;
+    }
+
+    public function setOptionTxt(?string $option_txt): static
+    {
+        $this->option_txt = $option_txt;
+
+        return $this;
+    }
+}
