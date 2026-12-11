@@ -13,7 +13,7 @@ final class VoitureController extends AbstractController
     public function index(VoitureRepository $repo): Response
     {
         $voitures = $repo->findAll();
-        return $this->render('voiture/index.html.twig', [
+        return $this->render('voitures/index.html.twig', [
             'voitures' => $voitures,
         ]);
     }

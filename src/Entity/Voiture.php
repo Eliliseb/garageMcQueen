@@ -21,9 +21,6 @@ class Voiture
     #[ORM\JoinColumn(nullable: false)]
     private ?marques $marque = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $id_img = null;
-
     #[ORM\Column]
     private ?float $km = null;
 
@@ -80,18 +77,6 @@ class Voiture
     public function setMarque(?marques $marque): static
     {
         $this->marque = $marque;
-
-        return $this;
-    }
-
-    public function getIdImg(): ?string
-    {
-        return $this->id_img;
-    }
-
-    public function setIdImg(string $id_img): static
-    {
-        $this->id_img = $id_img;
 
         return $this;
     }
