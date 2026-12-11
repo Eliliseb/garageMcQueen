@@ -32,4 +32,14 @@ class Marques
 
         return $this;
     }
+
+    /**
+     * afficher que les noms dans le form
+     *
+     * @return string
+     */
+    public function __toString(): string
+    {
+        return $this->nom ?? '';
+    }
 }
