@@ -79,6 +79,41 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
+/* message d'alerte*/
+.alert-container {
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 0 24px;
+}
+
+.alert {
+    padding: 14px 24px;
+    border: 1px solid var(--rose);
+    border-radius: 16px;
+    background: rgba(59, 15, 47, 0.8);
+    color: var(--rose-clair);
+    font-size: 15px;
+}
+
+.alert p + p { margin-top: 6px; }
+
+.alert-success {
+    border-color: var(--rose);
+    color: var(--rose-clair);
+}
+
+.alert-warning {
+    border-color: #ffb86b;
+    background: rgba(255, 184, 107, 0.1);
+    color: #ffd9a8;
+}
+
+.alert-danger {
+    border-color: #ff8fa3;
+    background: rgba(255, 143, 163, 0.1);
+    color: #ffc2cd;
+}
+
 /*home*/
 .home {
     --taille-mot: clamp(96px, 24vw, 352px);

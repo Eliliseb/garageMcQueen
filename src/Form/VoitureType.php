@@ -3,34 +3,45 @@
 namespace App\Form;
 
 use App\Entity\Voiture;
-use App\Entity\carburant;
-use App\Entity\marques;
+use App\Entity\Carburant;
+use App\Entity\Marques;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 
-class VoitureType extends AbstractType
+class VoitureType extends ApplicationType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('model')
-            ->add('km')
-            ->add('prix')
-            ->add('nbr_proprietaire')
-            ->add('cylindre')
-            ->add('puissance')
-            ->add('annee_circu')
-            ->add('transmission')
-            ->add('description')
-            ->add('option_txt')
+            ->add('model',null,
+            $this->getConfiguration("modèle", "exemple: 500"))
+            ->add('km', null,
+            $this->getConfiguration("kilométrage","exemple: 18 000km"))
+            ->add('prix', null,
+            $this->getConfiguration('prix','exemple: 11 500'))
+            ->add('nbr_proprietaire', null,
+            $this->getConfiguration("nombre de propriétaires", "exemple: 3"))
+            ->add('cylindre', null,
+            $this->getConfiguration("nombre de cylindres", "exemple: 3 "))
+            ->add('puissance', null,
+            $this->getConfiguration("puissance", "exemple: 80"))
+            ->add('annee_circu', null,
+            $this->getConfiguration("date de mise en circulation", ""))
+            ->add('transmission', null,
+            $this->getConfiguration("transmission", "exemple: 6 vitesses"))
+            ->add('description', null,
+            $this->getConfiguration("description", ""))
+            ->add('option_txt', null,
+            $this->getConfiguration("options","exemple: écran tactile"))
             ->add('marque', EntityType::class, [
-                'class' => marques::class,
+                'class' => Marques::class,
                 'choice_label' => 'nom',
             ])
             ->add('carburant', EntityType::class, [
-                'class' => carburant::class,
+                'class' => Carburant::class,
                 'choice_label' => 'nom',
             ])
         ;
