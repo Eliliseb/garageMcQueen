@@ -2,14 +2,15 @@
 
 namespace App\Form;
 
-use App\Entity\Voiture;
 use App\Entity\Carburant;
 use App\Entity\Marques;
+use App\Entity\Voiture;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class VoitureType extends ApplicationType
 {
@@ -43,6 +44,11 @@ class VoitureType extends ApplicationType
             ->add('carburant', EntityType::class, [
                 'class' => Carburant::class,
                 'choice_label' => 'nom',
+            ])
+            ->add("cover", CollectionType::class, [
+                "entry_type" => ImageType::class,
+                "allow_add" => true, // permet d'ajouter des éléments et surtout d'avoir data_prototype comme attribut
+                "allow_delete" => true // permet de supprimer une entrée pour l'édition
             ])
         ;
     }

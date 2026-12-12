@@ -52,6 +52,9 @@ class Voiture
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $option_txt = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $cover = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -197,6 +200,18 @@ class Voiture
     public function setOptionTxt(?string $option_txt): static
     {
         $this->option_txt = $option_txt;
+
+        return $this;
+    }
+
+    public function getCover(): ?string
+    {
+        return $this->cover;
+    }
+
+    public function setCover(string $cover): static
+    {
+        $this->cover = $cover;
 
         return $this;
     }
