@@ -189,51 +189,30 @@ a:focus-visible {
 }
 
 /* page d'ajout */
-
 .form-wrapper {
     max-width: 640px;
     margin: 32px auto 80px;
     padding: 0 24px;
 }
- 
-/* Lien "Retour au garage" en pilule */
-.btn-retour { margin-bottom: 24px; }
- 
-.btn-retour a {
-    display: inline-block;
-    padding: 8px 20px;
-    border: 1px solid var(--rose);
-    border-radius: 999px;
-    color: var(--rose);
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: background 0.2s, color 0.2s;
-}
- 
-.btn-retour a:hover { background: var(--rose); color: var(--noir); }
- 
+
 /* La carte qui contient les champs */
 .form {
-    padding: 32px;
+    padding: 8px 32px 32px; /* 8px en haut : le 1er label a déjà 24px de marge */
     border: 1px solid rgba(244, 196, 220, 0.25);
     border-radius: 24px;
     background: linear-gradient(160deg, rgba(59, 15, 47, 0.7), rgba(14, 11, 15, 0.9));
 }
- 
-/* Un champ = un <div> généré par Symfony (label + champ) */
-.form > div { margin-bottom: 20px; }
-.form > div:last-child { margin-bottom: 0; }
- 
+
+/* Chaque label a de l'espace AU-DESSUS : c'est ce qui sépare les champs */
 .form label {
     display: block;
-    margin-bottom: 8px;
+    margin: 24px 0 8px;
     color: var(--rose-clair);
     font-size: 13px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
- 
+
 .form input,
 .form select,
 .form textarea {
@@ -248,7 +227,7 @@ a:focus-visible {
     color-scheme: dark;
     transition: border-color 0.2s;
 }
- 
+
 .form input:focus,
 .form select:focus,
 .form textarea:focus {
@@ -256,34 +235,34 @@ a:focus-visible {
     border-color: var(--rose);
     box-shadow: 0 0 0 3px rgba(232, 127, 184, 0.25);
 }
- 
+
 .form textarea { min-height: 120px; resize: vertical; }
- 
+
 /* Cases à cocher : taille normale, à côté de leur texte */
 .form input[type="checkbox"],
 .form input[type="radio"] { width: auto; }
- 
+
 /* Messages d'erreur de Symfony */
 .form ul {
     margin-top: 6px;
     color: #ff8fa3;
     font-size: 14px;
 }
- 
-/* Bouton d'envoi */
+
+/* Bouton d'envoi : noir, contour rose, rempli de rose au survol */
 .publier { margin-top: 32px; text-align: center; }
- 
+
 .publier {
     padding: 12px 40px;
     border: 1px solid var(--rose);
     border-radius: 999px;
-    background: var(--rose);
-    color: var(--noir);
+    background: var(--noir);
+    color: var(--rose);
     font-family: var(--font-texte);
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
 }
- 
-.publier:hover { background: transparent; color: var(--rose); }
+
+.publier:hover { background: var(--rose); color: var(--noir); }
