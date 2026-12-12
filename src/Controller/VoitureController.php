@@ -43,8 +43,6 @@ final class VoitureController extends AbstractController
     $form = $this->createForm(VoitureType::class, $voiture);
     $form->handleRequest($request);
 
-    //gère les images ici plus tard
-
     if ($form->isSubmitted() && $form->isValid()) {
         $manager->persist($voiture);
         $manager->flush();
@@ -53,7 +51,7 @@ final class VoitureController extends AbstractController
         return $this->redirectToRoute('voitures_index');
     }
 
-    return $this->render('voiture/new.html.twig', [
+    return $this->render('voitures/new.html.twig', [
         'myForm' => $form->createView(),
     ]);
 }

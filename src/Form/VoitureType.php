@@ -27,11 +27,11 @@ class VoitureType extends AbstractType
             ->add('option_txt')
             ->add('marque', EntityType::class, [
                 'class' => marques::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nom',
             ])
             ->add('carburant', EntityType::class, [
                 'class' => carburant::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nom',
             ])
         ;
     }
