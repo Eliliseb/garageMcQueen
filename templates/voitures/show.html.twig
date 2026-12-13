@@ -1,5 +1,30 @@
 {% extends "base.html.twig" %}
 
+{% block title %}{{ voiture.marque.nom }}{% endblock %}
 {% block body %}
-<h1>hu</h1>
+<div class="show-wrapper">
+    <div class="show-cover"><img src="{{ voiture.cover }}" alt=""></div>
+    <div class="show-nom">
+        <div class="show-marque">{{ voiture.marque.nom }}</div>
+        <div class="show-model">{{ voiture.model }}</div>
+    </div>
+    <div class="show-km">{{ voiture.km }}</div>
+    <div class="show-prix">apd. {{ voiture.prix }} €</div>
+    <div class="proprio">a eu {{ voiture.nbrProprietaire }}
+    {{ voiture.nbrProprietaire > 1 ? 'propriétaires' : 'propriétaire' }}</div>
+    <div class="cylindre">{{ voiture.cylindre }} cylindre</div>
+    <div class="puissance">{{ voiture.puissance }} ch</div>
+    <div class="date">Année de mise en circulation : {{ voiture.anneeCircu|date('Y') }}</div>   
+    <div class="trans">transmission : {{ voiture.transmission }}</div> 
+    <div class="desc">
+        <div class="desc-titre">description</div>
+        <div class="description">{{ voiture.description }}</div>
+    </div>
+    <div class="opt">
+        <div class="opt-titre">Ses options</div>
+        <div class="option">{{ voiture.optionTxt }}</div>
+    </div>
+    <div class="carburant">carburant : {{ voiture.carburant.nom }} </div>
+
+</div>
 {% endblock %}
