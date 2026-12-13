@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Voiture;
 use App\Form\VoitureType;
+use App\Repository\ImgRepository;
 use App\Repository\VoitureRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -58,12 +59,49 @@ final class VoitureController extends AbstractController
     ]);
 }
 
+    #[Route("/voitures/{slug}/edit", name:"voitures_edit")]
+    public function edit(
+          #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture,
+          Request $request, EntityManagerInterface $manager  
+    ): Response
+    {
+        $form = $this->createForm(VoitureType::class,$voiture);
+        $form->handleRequest($request);
+
+        if($form->isSubmitted() && $form->isValid())
+        {
+             // gestion des images
+            foreach( $voiture->getImg() as $image ){
+                $image->setAd($voiture);
+                $manager->persist($image);
+            }
+            $manager->persist($voiture);
+            $manager->flush();
+
+            $this->addFlash(
+                "warning",
+                "L'annonce <strong>".$voiture->getModel()."</strong> a bien été modifiée"
+            );
+
+            return $this->redirectToRoute("voitures_show",[
+                'slug' => $voiture->getSlug()
+            ]);
+        }
+
+        return $this->render("voitures/edit.html.twig",[
+            "voiture" => $voiture,
+            "myForm" => $form->createView()
+        ]);
+    }
+
     #[Route('/voitures/{slug}', name: "voitures_show")]
     public function show(
-      #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture): Response
-    {
-        return $this->render("voitures/show.html.twig",[
-            'voiture' => $voiture
+        #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture,
+        ImgRepository $imgRepo
+    ): Response {
+        return $this->render("voitures/show.html.twig", [
+            'voiture' => $voiture,
+            'images' => $imgRepo->findBy(['id_voiture' => $voiture]),
         ]);
     }
 }

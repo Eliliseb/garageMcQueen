@@ -8,7 +8,7 @@
         <div class="show-marque">{{ voiture.marque.nom }}</div>
         <div class="show-model">{{ voiture.model }}</div>
     </div>
-    <div class="show-km">{{ voiture.km }}</div>
+    <div class="show-km">{{ voiture.km }} km</div>
     <div class="show-prix">apd. {{ voiture.prix }} €</div>
     <div class="proprio">a eu {{ voiture.nbrProprietaire }}
     {{ voiture.nbrProprietaire > 1 ? 'propriétaires' : 'propriétaire' }}</div>
@@ -16,6 +16,7 @@
     <div class="puissance">{{ voiture.puissance }} ch</div>
     <div class="date">Année de mise en circulation : {{ voiture.anneeCircu|date('Y') }}</div>   
     <div class="trans">transmission : {{ voiture.transmission }}</div> 
+    <div class="carburant">carburant : {{ voiture.carburant.nom }} </div>
     <div class="desc">
         <div class="desc-titre">description</div>
         <div class="description">{{ voiture.description }}</div>
@@ -24,7 +25,62 @@
         <div class="opt-titre">Ses options</div>
         <div class="option">{{ voiture.optionTxt }}</div>
     </div>
-    <div class="carburant">carburant : {{ voiture.carburant.nom }} </div>
 
 </div>
+<div class="gal">
+{% if images|length > 0 %}
+    <div class="gallery" id="gallery">
+        <div class="gallery-slides">
+            {% for image in images %}
+                <img src="{{ asset('uploads/' ~ image.fichier) }}"
+                     class="gallery-slide {% if loop.first %}active{% endif %}"
+                     alt="Photo {{ loop.index }} de {{ voiture.model }}">
+            {% endfor %}
+        </div>
+
+        {% if images|length > 1 %}
+            <button type="button" class="gallery-btn gallery-prev" aria-label="Précédent">&#10094;</button>
+            <button type="button" class="gallery-btn gallery-next" aria-label="Suivant">&#10095;</button>
+
+            <div class="gallery-dots">
+                {% for image in images %}
+                    <button type="button"
+                            class="gallery-dot {% if loop.first %}active{% endif %}"
+                            data-index="{{ loop.index0 }}"
+                            aria-label="Photo {{ loop.index }}"></button>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endif %}
+</div>
+<a class="btn-edit" href="{{ path('voitures_index') }}">retour</a>
+<a class="btn-edit" href="{{ path('voitures_edit', {'slug': voiture.slug}) }}">modifier</a>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const gallery = document.getElementById('gallery');
+    if (!gallery) return;
+
+    const slides = gallery.querySelectorAll('.gallery-slide');
+    const dots = gallery.querySelectorAll('.gallery-dot');
+    let current = 0;
+
+    function show(index) {
+        slides[current].classList.remove('active');
+        if (dots.length) dots[current].classList.remove('active');
+
+        current = (index + slides.length) % slides.length;
+
+        slides[current].classList.add('active');
+        if (dots.length) dots[current].classList.add('active');
+    }
+
+    gallery.querySelector('.gallery-prev')?.addEventListener('click', () => show(current - 1));
+    gallery.querySelector('.gallery-next')?.addEventListener('click', () => show(current + 1));
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => show(Number(dot.dataset.index)));
+    });
+});
+</script>
 {% endblock %}
