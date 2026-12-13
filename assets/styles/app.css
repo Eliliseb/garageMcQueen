@@ -150,17 +150,6 @@ a:focus-visible {
     height: auto;
  }
 
-/* Le carré de couleur temporaire (à supprimer plus tard) */
-.home-image-placeholder {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 9;
-    border-radius: 24px;
-    background: linear-gradient(135deg, var(--rose-clair), var(--rose));
-    color: var(--noir);
-    font-weight: 500;
-}
-
 .home-tagline {
     max-width: 600px;
     margin: 10px auto 0;
@@ -223,6 +212,158 @@ a:focus-visible {
     border-color: var(--rose); 
 }
 
+/* voitures */
+.V-wrapper {
+    max-width: 1200px;
+    margin: 32px auto 80px;
+    padding: 0 24px;
+}
+
+.V-titre {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.V-titre h1 {
+    font-family: var(--font-titre);
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--rose-clair) 0%, var(--rose) 55%, #b64a8a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.accroche {
+    max-width: 520px;
+    margin: 16px auto 0;
+    color: var(--rose-clair);
+    font-size: 18px;
+}
+
+/* "3 voitures" */
+.singulier {
+    display: block;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--rose);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ----- La grille de cartes ----- */
+.voitures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.card {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 6px 12px;
+    height: 100%;
+    padding: 16px;
+    border: 1px solid rgba(244, 196, 220, 0.25);
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(59, 15, 47, 0.7), rgba(14, 11, 15, 0.9));
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+    border-color: var(--rose);
+    transform: translateY(-4px);
+}
+
+/* La photo */
+.card a.voiture {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.card a.voiture img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--prune);
+}
+
+/* Marque + modèle */
+.voitures .nom { width: 100%; }
+
+.voitures .marque {
+    color: var(--rose);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.voitures .model {
+    font-family: var(--font-titre);
+    font-size: 28px;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+/* Prix à gauche, kilométrage à droite */
+.voitures .prix {
+    flex: 1;
+    margin-top: 8px;
+    color: var(--rose);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.voitures .km {
+    margin-top: 8px;
+    color: var(--rose-clair);
+    font-size: 14px;
+    align-self: flex-end;
+}
+
+/* ----- Aucune voiture ----- */
+.novoiture {
+    grid-column: 1 / -1;
+    padding: 48px 24px;
+    border: 1px dashed var(--rose);
+    border-radius: 24px;
+    text-align: center;
+    color: var(--rose-clair);
+}
+
+/* ----- Bouton "Ajouter une voiture" ----- */
+.ajt {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.btn-ajt {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    background: var(--noir);
+    color: var(--rose);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-ajt:hover { background: var(--rose); color: var(--noir); }
+
 /* page d'ajout */
 .form-wrapper {
     max-width: 640px;
@@ -230,15 +371,13 @@ a:focus-visible {
     padding: 0 24px;
 }
 
-/* La carte qui contient les champs */
 .form {
-    padding: 8px 32px 32px; /* 8px en haut : le 1er label a déjà 24px de marge */
+    padding: 8px 32px 32px;
     border: 1px solid rgba(244, 196, 220, 0.25);
     border-radius: 24px;
     background: linear-gradient(160deg, rgba(59, 15, 47, 0.7), rgba(14, 11, 15, 0.9));
 }
 
-/* Chaque label a de l'espace AU-DESSUS : c'est ce qui sépare les champs */
 .form label {
     display: block;
     margin: 24px 0 8px;
@@ -273,18 +412,15 @@ a:focus-visible {
 
 .form textarea { min-height: 120px; resize: vertical; }
 
-/* Cases à cocher : taille normale, à côté de leur texte */
 .form input[type="checkbox"],
 .form input[type="radio"] { width: auto; }
 
-/* Messages d'erreur de Symfony */
 .form ul {
     margin-top: 6px;
     color: #ff8fa3;
     font-size: 14px;
 }
 
-/* Bouton d'envoi : noir, contour rose, rempli de rose au survol */
 .publier { margin-top: 32px; text-align: center; }
 
 .publier {

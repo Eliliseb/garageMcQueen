@@ -3,10 +3,10 @@
 {% block title %}Nos voitures{% endblock %}
 
 {% block body %}
-<div class="wrapper">
+<div class="V-wrapper">
     <div class="V-titre">
         <h1>nos voitures</h1>
-        <p class="accroche">Decouvrez toutes nos voitures pour celles qui aiment conduire</p>
+        <p class="accroche">Prête à prendre la piste ?</p>
     </div>
     <span class="singulier">
         {{ voitures | length }} {{ voitures | length > 1 ? 'voitures' : 'voiture' }}
@@ -18,12 +18,15 @@
             <div class="cards">
                 <div class="card">
                     <a href="{{ url }}" class="voiture">
-                        <img src="{{ voiture.cover }}" alt="Photo de {{ voiture.marque + voiture.model }}">
+                        <img src="{{ voiture.cover }}" alt="Photo de {{ voiture.marque.nom }}">
                     </a>
 
-                    <div class="prix">
-                        <span>{{ voiture.prix }}</span><small>€</small>
+                    <div class="nom">
+                        <div class="marque">{{ voiture.marque.nom }}</div>
+                        <div class="model">{{ voiture.model }}</div>
                     </div>
+                    <div class="prix">{{ voiture.prix }} €</div>
+                    <div class="km">{{ voiture.km }} km</div>
 
 
                 </div>
