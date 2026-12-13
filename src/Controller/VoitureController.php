@@ -44,6 +44,7 @@ final class VoitureController extends AbstractController
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
+
         $manager->persist($voiture);
         $manager->flush();
 

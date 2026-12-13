@@ -19,7 +19,7 @@ class Voiture
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
-    private ?marques $marque = null;
+    private ?Marques $marque = null;
 
     #[ORM\Column]
     private ?float $km = null;
@@ -38,7 +38,7 @@ class Voiture
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
-    private ?carburant $carburant = null;
+    private ?Carburant $carburant = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $annee_circu = null;
