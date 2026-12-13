@@ -6,6 +6,7 @@ use App\Entity\Voiture;
 use App\Form\VoitureType;
 use App\Repository\VoitureRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,6 +27,16 @@ final class VoitureController extends AbstractController
         $voitures = $repo->findAll();
         return $this->render('voitures/index.html.twig', [
             'voitures' => $voitures,
+        ]);
+    }
+
+    
+    #[Route('/voitures/{slug}', name: "voitures_show")]
+    public function show(
+      #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture): Response
+    {
+        return $this->render("voitures/show.html.twig",[
+            'voiture' => $voiture
         ]);
     }
 

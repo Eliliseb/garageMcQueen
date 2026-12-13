@@ -3,10 +3,12 @@
 namespace App\Entity;
 
 use App\Repository\VoitureRepository;
+use Cocur\Slugify\Slugify;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: VoitureRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Voiture
 {
     #[ORM\Id]
@@ -16,6 +18,9 @@ class Voiture
 
     #[ORM\Column(length: 255)]
     private ?string $model = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
@@ -60,6 +65,20 @@ class Voiture
         return $this->id;
     }
 
+    /**
+     * Crée le slug automatiquement à partir du modèle,
+     * juste avant la sauvegarde (PrePersist) ou la modification (PreUpdate).
+     */
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
+    public function initializeSlug(): void
+    {
+        if (empty($this->slug)) {
+            $slugify = new Slugify();
+            $this->slug = $slugify->slugify($this->model);
+        }
+    }
+
     public function getModel(): ?string
     {
         return $this->model;
@@ -72,12 +91,24 @@ class Voiture
         return $this;
     }
 
-    public function getMarque(): ?marques
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getMarque(): ?Marques
     {
         return $this->marque;
     }
 
-    public function setMarque(?marques $marque): static
+    public function setMarque(?Marques $marque): static
     {
         $this->marque = $marque;
 
@@ -144,12 +175,12 @@ class Voiture
         return $this;
     }
 
-    public function getCarburant(): ?carburant
+    public function getCarburant(): ?Carburant
     {
         return $this->carburant;
     }
 
-    public function setCarburant(?carburant $carburant): static
+    public function setCarburant(?Carburant $carburant): static
     {
         $this->carburant = $carburant;
 
