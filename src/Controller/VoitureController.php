@@ -30,16 +30,6 @@ final class VoitureController extends AbstractController
         ]);
     }
 
-    
-    #[Route('/voitures/{slug}', name: "voitures_show")]
-    public function show(
-      #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture): Response
-    {
-        return $this->render("voitures/show.html.twig",[
-            'voiture' => $voiture
-        ]);
-    }
-
     /**
      * gère le form d'ajout de voiture
      *
@@ -67,4 +57,13 @@ final class VoitureController extends AbstractController
         'myForm' => $form->createView(),
     ]);
 }
+
+    #[Route('/voitures/{slug}', name: "voitures_show")]
+    public function show(
+      #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture): Response
+    {
+        return $this->render("voitures/show.html.twig",[
+            'voiture' => $voiture
+        ]);
+    }
 }

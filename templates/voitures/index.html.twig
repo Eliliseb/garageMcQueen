@@ -29,8 +29,13 @@
                 </div>
             </div>
         {% else %}
-
+            <div class="novoiture">
+                Pas de voiture de pour le moment, revenez plus tard pour en découvrire de nouvelles.
+            </div>
         {% endfor %}
+        <button class="ajt">
+            <a class="btn-ajt" href="{{ path('voitures_create') }}">Ajouter une voiture</a>
+        </button>
     </div>
 </div>
 
