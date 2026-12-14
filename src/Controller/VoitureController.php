@@ -87,7 +87,7 @@ final class VoitureController extends AbstractController
 
             $this->addFlash(
                 "warning",
-                "L'annonce <strong>".$voiture->getModel()."</strong> a bien été modifiée"
+                "Les informations de la ".$voiture->getModel()." a bien été modifiée"
             );
 
             return $this->redirectToRoute("voitures_show",[

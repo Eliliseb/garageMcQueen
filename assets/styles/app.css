@@ -683,3 +683,40 @@ a:focus-visible {
         text-align: left;
     }
 }
+
+.edit-titre {
+    margin-bottom: 24px;
+    color: var(--rose-clair);
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.edit-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.edit-action .publier {
+    margin-top: 0;
+}
+
+.edit-annuler {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: var(--font-texte);
+    font-size: 15px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.edit-annuler:hover {
+    border-color: var(--rose-clair);
+    color: var(--rose-clair);
+}

@@ -25,8 +25,8 @@
         <div class="opt-titre">Ses options</div>
         <div class="option">{{ voiture.optionTxt }}</div>
     </div>
-
 </div>
+<a class="btn-edit" href="{{ path('voitures_index') }}">retour</a>
 <div class="gal">
 {% if images|length > 0 %}
     <div class="gallery" id="gallery">
@@ -54,7 +54,7 @@
     </div>
 {% endif %}
 </div>
-<a class="btn-edit" href="{{ path('voitures_index') }}">retour</a>
+
 <a class="btn-edit" href="{{ path('voitures_edit', {'slug': voiture.slug}) }}">modifier</a>
 
 <script>
