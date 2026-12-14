@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Repository\ImgRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: ImgRepository::class)]
 class Img
@@ -14,6 +16,8 @@ class Img
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Merci d'indiquer un lien d'image.")]
+    #[Assert\Url(message: "Ce lien d'image n'est pas une URL valide.")]
     private ?string $fichier = null;
 
     #[ORM\ManyToOne(inversedBy: 'images')]
