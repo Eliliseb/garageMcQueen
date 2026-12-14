@@ -31,13 +31,13 @@ class VoitureType extends ApplicationType
             ->add('nbr_proprietaire', null,
             $this->getConfiguration("nombre de propriétaires", "exemple: 3"))
             ->add('cylindre', null,
-            $this->getConfiguration("nombre de cylindres", "exemple: 3 "))
+            $this->getConfiguration("cylindrée", "exemple: 2.5 "))
             ->add('puissance', null,
             $this->getConfiguration("puissance", "exemple: 80"))
             ->add('annee_circu', null,
             $this->getConfiguration("date de mise en circulation", ""))
             ->add('transmission', null,
-            $this->getConfiguration("transmission", "exemple: 6 vitesses"))
+            $this->getConfiguration("transmission", "exemple: automatique"))
             ->add('description', null,
             $this->getConfiguration("description", ""))
             ->add('option_txt', null,

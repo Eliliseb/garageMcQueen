@@ -12,7 +12,7 @@
     <div class="show-prix">apd. {{ voiture.prix }} €</div>
     <div class="proprio">a eu {{ voiture.nbrProprietaire }}
     {{ voiture.nbrProprietaire > 1 ? 'propriétaires' : 'propriétaire' }}</div>
-    <div class="cylindre">{{ voiture.cylindre }} cylindre</div>
+    <div class="cylindre">{{ voiture.cylindre }} {{ voiture.cylindre > 1 ? 'cylindres' : 'cylindre' }}</div>
     <div class="puissance">{{ voiture.puissance }} ch</div>
     <div class="date">Année de mise en circulation : {{ voiture.anneeCircu|date('Y') }}</div>   
     <div class="trans">transmission : {{ voiture.transmission }}</div> 
