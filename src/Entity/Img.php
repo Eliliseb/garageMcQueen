@@ -16,9 +16,9 @@ class Img
     #[ORM\Column(length: 255)]
     private ?string $fichier = null;
 
-    #[ORM\ManyToOne]
+    #[ORM\ManyToOne(inversedBy: 'images')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?voiture $id_voiture = null;
+    private ?Voiture $voiture = null;
 
     public function getId(): ?int
     {
@@ -37,14 +37,14 @@ class Img
         return $this;
     }
 
-    public function getIdVoiture(): ?voiture
+    public function getVoiture(): ?Voiture
     {
-        return $this->id_voiture;
+        return $this->voiture;
     }
 
-    public function setIdVoiture(?voiture $id_voiture): static
+    public function setVoiture(?Voiture $voiture): static
     {
-        $this->id_voiture = $id_voiture;
+        $this->voiture = $voiture;
 
         return $this;
     }

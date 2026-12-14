@@ -14,9 +14,9 @@ class ImageType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('url', UrlType::class, [
+            ->add('fichier', UrlType::class, [
                 "attr" => [
-                    "placeholder" => "URL de l'image"
+                "placeholder" => "URL de l'image"
                 ]
             ])
         ;

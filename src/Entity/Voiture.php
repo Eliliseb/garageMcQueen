@@ -6,6 +6,8 @@ use App\Repository\VoitureRepository;
 use Cocur\Slugify\Slugify;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: VoitureRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -59,6 +61,17 @@ class Voiture
 
     #[ORM\Column(length: 255)]
     private ?string $cover = null;
+
+/**
+     * @var Collection<int, Img>
+     */
+    #[ORM\OneToMany(targetEntity: Img::class, mappedBy: 'voiture', cascade: ['persist'], orphanRemoval: true)]
+    private Collection $images;
+
+    public function __construct()
+    {
+        $this->images = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -246,4 +259,31 @@ class Voiture
 
         return $this;
     }
+    
+    public function getImages(): Collection
+    {
+        return $this->images;
+    }
+
+    public function addImage(Img $image): static
+    {
+        if (!$this->images->contains($image)) {
+            $this->images->add($image);
+            $image->setVoiture($this);
+        }
+
+        return $this;
+    }
+
+    public function removeImage(Img $image): static
+    {
+        if ($this->images->removeElement($image)) {
+            if ($image->getVoiture() === $this) {
+                $image->setVoiture(null);
+            }
+        }
+
+        return $this;
+    }
+
 }

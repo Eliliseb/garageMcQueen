@@ -15,7 +15,7 @@
     <div class="cylindre">{{ voiture.cylindre }} {{ voiture.cylindre > 1 ? 'cylindres' : 'cylindre' }}</div>
     <div class="puissance">{{ voiture.puissance }} ch</div>
     <div class="date">Année de mise en circulation : {{ voiture.anneeCircu|date('Y') }}</div>   
-    <div class="trans">transmission : {{ voiture.transmission }}</div> 
+    <div class="trans">{{ voiture.transmission }}</div> 
     <div class="carburant">carburant : {{ voiture.carburant.nom }} </div>
     <div class="desc">
         <div class="desc-titre">description</div>
@@ -32,7 +32,7 @@
     <div class="gallery" id="gallery">
         <div class="gallery-slides">
             {% for image in images %}
-                <img src="{{ asset('uploads/' ~ image.fichier) }}"
+                <img src="{{ image.fichier }}"
                      class="gallery-slide {% if loop.first %}active{% endif %}"
                      alt="Photo {{ loop.index }} de {{ voiture.model }}">
             {% endfor %}

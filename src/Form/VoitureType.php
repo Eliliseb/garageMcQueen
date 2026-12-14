@@ -52,6 +52,12 @@ class VoitureType extends ApplicationType
             ])
             ->add('cover', UrlType::class, 
             $this->getConfiguration("Url de l'image de couverture", "Donnez l'adresse de l'image"))  
+            ->add("images", CollectionType::class, [
+            'label' => false,
+            "entry_type" => ImageType::class,
+            "allow_add" => true, // permet d'ajouter des éléments et surtout d'avoir data_prototype comme attribut
+            "allow_delete" => true // permet de supprimer une entrée pour l'édition
+            ])
             
         ;
     }

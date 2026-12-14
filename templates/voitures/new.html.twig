@@ -1,5 +1,7 @@
 {% extends "base.html.twig" %}
 
+{% form_theme myForm 'voitures/_collection.html.twig' %}
+
 {% block title %}- Ajouter une voiture{% endblock %}
 
 {% block body %}
@@ -16,4 +18,49 @@
         {{ form_end(myForm) }}
 
     </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addButton = document.getElementById('add-image');
+            const list = document.getElementById('voiture_images_list');
+            const counter = document.getElementById('widgets-counter');
+            const collectionHolder = document.getElementById('voiture_images');
+
+            if (addButton && list && counter && collectionHolder) {
+                addButton.addEventListener('click', () => {
+                    const index = parseInt(counter.value, 10);
+                    const prototype = collectionHolder.dataset.prototype;
+
+                    if (!prototype) {
+                        return;
+                    }
+
+                    const newFormHtml = prototype.replace(/__name__/g, index);
+                    const wrapper = document.createElement('div');
+                    wrapper.innerHTML = newFormHtml;
+
+                    list.appendChild(wrapper.firstElementChild);
+                    counter.value = index + 1;
+                    bindDeleteButtons();
+                });
+            }
+
+            function bindDeleteButtons() {
+                document.querySelectorAll('[data-action="delete"]').forEach((btn) => {
+                    btn.onclick = () => {
+                        const targetSelector = btn.dataset.target;
+                        const targetEl = targetSelector ? document.querySelector(targetSelector) : null;
+                        if (targetEl) {
+                            targetEl.remove();
+                        }
+                    };
+                });
+            }
+
+            bindDeleteButtons();
+        });
+    </script>
 {% endblock %}

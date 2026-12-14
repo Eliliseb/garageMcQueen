@@ -1,0 +1,32 @@
+{# Toute la liste #}
+{% block _voiture_images_widget %}
+    <div class="galerie-form">
+        <label>Galerie d'images</label>
+        <p class="galerie-aide">Ajoutez d'autres photos de la voiture (liens d'images).</p>
+
+        <div id="voiture_images_list">
+            {{ form_widget(form) }}
+        </div>
+
+        <input type="hidden" id="widgets-counter" value="{{ form|length }}">
+
+        <button type="button" id="add-image" class="btn-galerie">Ajouter une image</button>
+    </div>
+{% endblock %}
+
+{# L'emballage d'une fiche #}
+{% block _voiture_images_entry_row %}
+    {{ form_widget(form) }}
+{% endblock %}
+
+{# Le contenu d'une fiche #}
+{% block _voiture_images_entry_widget %}
+    <div class="form-group" id="block_{{ id }}">
+        <label for="{{ form.fichier.vars.id }}">Lien de l'image (URL)</label>
+        {{ form_widget(form.fichier) }}
+        {{ form_errors(form.fichier) }}
+
+        <button type="button" class="btn-galerie btn-supprimer"
+                data-action="delete" data-target="#block_{{ id }}">Supprimer</button>
+    </div>
+{% endblock %}

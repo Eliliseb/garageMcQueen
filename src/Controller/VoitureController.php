@@ -41,24 +41,31 @@ final class VoitureController extends AbstractController
     #[Route('/voitures/new', name: 'voitures_create')]
     public function create(Request $request, EntityManagerInterface $manager): Response
     {
-    $voiture = new Voiture();
-    $form = $this->createForm(VoitureType::class, $voiture);
-    $form->handleRequest($request);
+        $voiture = new Voiture();
+        $form = $this->createForm(VoitureType::class, $voiture);
+        $form->handleRequest($request);
 
-    if ($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted() && $form->isValid()) {
+            foreach ($voiture->getImages() as $image) {
+                $image->setVoiture($voiture);
+                $manager->persist($image);
+            }
 
-        $manager->persist($voiture);
-        $manager->flush();
+            $manager->persist($voiture);
+            $manager->flush();
 
-        $this->addFlash('success', 'La voiture a bien été enregistrée');
-        return $this->redirectToRoute('voitures_index');
+            $this->addFlash('success', 'La voiture a bien été enregistrée');
+            return $this->redirectToRoute('voitures_index');
+        }
+
+        return $this->render('voitures/new.html.twig', [
+            'myForm' => $form->createView(),
+        ]);
     }
 
-    return $this->render('voitures/new.html.twig', [
-        'myForm' => $form->createView(),
-    ]);
-}
-
+    /**
+     * 
+     */
     #[Route("/voitures/{slug}/edit", name:"voitures_edit")]
     public function edit(
           #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture,
@@ -71,8 +78,8 @@ final class VoitureController extends AbstractController
         if($form->isSubmitted() && $form->isValid())
         {
              // gestion des images
-            foreach( $voiture->getImg() as $image ){
-                $image->setAd($voiture);
+            foreach( $voiture->getImages() as $image ){
+                $image->setVoiture($voiture);
                 $manager->persist($image);
             }
             $manager->persist($voiture);
@@ -94,6 +101,9 @@ final class VoitureController extends AbstractController
         ]);
     }
 
+    /**
+     * 
+     */
     #[Route('/voitures/{slug}', name: "voitures_show")]
     public function show(
         #[MapEntity(mapping: ['slug' => 'slug'])] Voiture $voiture,
@@ -101,7 +111,7 @@ final class VoitureController extends AbstractController
     ): Response {
         return $this->render("voitures/show.html.twig", [
             'voiture' => $voiture,
-            'images' => $imgRepo->findBy(['id_voiture' => $voiture]),
+            'images' => $imgRepo->findBy(['voiture' => $voiture]),
         ]);
     }
 }
