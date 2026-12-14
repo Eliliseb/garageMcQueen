@@ -64,7 +64,12 @@ final class VoitureController extends AbstractController
     }
 
     /**
+     * gère le form d'édition
      * 
+     * @param Voiture $voiture
+     * @param Request $request
+     * @param EntityManagerInterface $manager
+     * @return Response
      */
     #[Route("/voitures/{slug}/edit", name:"voitures_edit")]
     public function edit(
@@ -102,7 +107,11 @@ final class VoitureController extends AbstractController
     }
 
     /**
+     * gère l'affichage de la page show
      * 
+     * @param Voiture $voiture
+     * @param ImgRepository $imgRepo
+     * @return Response
      */
     #[Route('/voitures/{slug}', name: "voitures_show")]
     public function show(

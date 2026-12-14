@@ -10,6 +10,11 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class HomeController extends AbstractController
 {
+    /**
+     * gère l'affiche de la page home
+     *
+     * @return Response
+     */
     #[Route('/', name: 'homepage')]
     public function index(): Response
     {
