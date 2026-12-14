@@ -36,20 +36,15 @@ class Voiture
     private ?float $km = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
-    #[Assert\NotBlank(message: 'Le prix est obligatoire.')]
-    #[Assert\PositiveOrZero(message: 'Le prix ne peut pas être négatif.')]
     private ?string $prix = null;
 
     #[ORM\Column]
-    #[Assert\PositiveOrZero(message: 'Le nombre de propriétaires ne peut pas être négatif.')]
     private ?float $nbr_proprietaire = null;
 
     #[ORM\Column]
-    #[Assert\NotBlank(message: 'Ce champs est obligatoire.')]
     private ?float $cylindre = null;
 
     #[ORM\Column]
-    #[Assert\NotBlank(message: 'Ce champs est obligatoire.')]
     private ?float $puissance = null;
 
     #[ORM\ManyToOne]
@@ -60,11 +55,9 @@ class Voiture
     private ?\DateTime $annee_circu = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: 'Ce champs est obligatoire.')]
     private ?string $transmission = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\NotBlank(message: 'Ce champs est obligatoire.')]
     private ?string $description = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
